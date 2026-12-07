@@ -1,8 +1,17 @@
+"use client";
+
 import Script from "next/script";
+import { useAgeGateStatus } from "./AgeGate";
 
 const PIXEL_ID = "1497256991165877";
 
 export default function MetaPixel() {
+  const status = useAgeGateStatus();
+
+  if (status !== "verified") {
+    return null;
+  }
+
   return (
     <>
       <Script id="meta-pixel" strategy="afterInteractive">
