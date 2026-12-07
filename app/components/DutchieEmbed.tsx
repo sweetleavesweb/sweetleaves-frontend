@@ -120,5 +120,25 @@ export default function DutchieEmbed({ dutchieParams, scriptSrc, scriptParams }:
     };
   }, []);
 
+  // Dutchie's script sets the iframe's allow="camera…" after its src, but browsers
+  // fix an iframe's permissions when its page starts loading, so the camera stays
+  // blocked and the ID photo "Use Camera" fails. Restarting the load as soon as the
+  // iframe appears applies the permission; the first load is cancelled, not repeated.
+  // The appended "&" (or "?") only makes the URL differ, which forces the restart.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const observer = new MutationObserver(() => {
+      const frame = root.querySelector("iframe");
+      if (!frame?.allow || frame.dataset.permissionsReloaded) return;
+      frame.dataset.permissionsReloaded = "true";
+      frame.src += frame.src.includes("?") ? "&" : "?";
+    });
+    observer.observe(root, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, []);
+
   return <div ref={rootRef} />;
 }
