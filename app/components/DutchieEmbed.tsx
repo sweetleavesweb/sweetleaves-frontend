@@ -10,22 +10,24 @@ interface Props {
   scriptParams?: Record<string, string>;
 }
 
-// Dutchie sizes its iframe to the full height of its content, so pop-ups that
-// center in the iframe (Dutchie Pay's Plaid and code verification) open far below
+// Dutchie sizes its iframe to its content, but its Dutchie Pay signup page never
+// reports a height, so the iframe keeps the previous page's (often thousands of px).
+// Pop-ups that center in the iframe (Plaid, code verification) then open far below
 // the visible screen, and on mobile they trap swipes so they can't be scrolled to.
-// During checkout the menu is pinned to the screen at screen height instead, like
-// Dutchie's own full-screen checkout mode (not enabled for our store).
-const CHECKOUT_PATH = /checkout|pay(\/|%2F)signup/i;
+// On that page the menu is pinned to the screen at screen height instead, which is
+// also the height Dutchie gives the page when it loads on its own. Checkout itself
+// is left alone: it doesn't scroll inside a screen-height iframe.
+const PAY_SIGNUP_PATH = /pay(\/|%2F)signup/i;
 const PINNED_CLASSES = ["fixed", "inset-0", "z-50", "bg-white"];
 const PINNED_IFRAME_HEIGHT = "100dvh";
 
 // true/false for a Dutchie route change, null for any other message.
-function isCheckoutRoute(data: unknown): boolean | null {
+function isPaySignupRoute(data: unknown): boolean | null {
   if (typeof data !== "string") return null;
   try {
     const { event, payload } = JSON.parse(data);
     if (event !== "route:changed") return null;
-    return CHECKOUT_PATH.test(JSON.stringify(payload ?? ""));
+    return PAY_SIGNUP_PATH.test(JSON.stringify(payload ?? ""));
   } catch {
     return null;
   }
@@ -103,14 +105,14 @@ export default function DutchieEmbed({ dutchieParams, scriptSrc, scriptParams }:
 
     const onMessage = (e: MessageEvent) => {
       if (e.source !== iframe()?.contentWindow) return;
-      const checkout = isCheckoutRoute(e.data);
-      if (checkout !== null) setPinned(checkout);
+      const paySignup = isPaySignupRoute(e.data);
+      if (paySignup !== null) setPinned(paySignup);
     };
 
     const observer = new MutationObserver(holdIframeHeight);
     observer.observe(root, { subtree: true, attributes: true, attributeFilter: ["style"] });
     window.addEventListener("message", onMessage);
-    setPinned(CHECKOUT_PATH.test(window.location.search));
+    setPinned(PAY_SIGNUP_PATH.test(window.location.search));
 
     return () => {
       observer.disconnect();
