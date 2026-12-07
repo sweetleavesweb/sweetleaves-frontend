@@ -39,7 +39,7 @@ export default async function Home() {
 
         <GardenClubPromo description="Points add up automatically when you use your phone number or email at checkout. You must be subscribed to our marketing communications to be in the Garden Club." />
         <StorePhoto
-          src="/home/store-interior.png"
+          src="/home/store-interior.jpg"
           alt="Sweetleaves dispensary interior"
         />
         <FaqSection faqs={commonFaqs} />
