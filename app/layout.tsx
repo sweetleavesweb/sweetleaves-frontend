@@ -4,8 +4,10 @@ import { cookies } from "next/headers";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import AgeGate from "./components/AgeGate";
 import AlpineIQProvider from "./components/AlpineIQProvider";
+import Clarity from "./components/Clarity";
 import PageViewTracker from "./components/PageViewTracker";
 import GardenClubPopup from "./components/GardenClubPopup";
+import MetaPixel from "./components/MetaPixel";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import "./globals.css";
@@ -17,6 +19,7 @@ const poppins = Poppins({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const isProduction = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -59,6 +62,12 @@ export default async function RootLayout({
           <div className="relative min-h-screen flex flex-col">
             <AlpineIQProvider />
             <PageViewTracker />
+            {isProduction && (
+              <>
+                <MetaPixel />
+                <Clarity />
+              </>
+            )}
             <GardenClubPopup />
 
             <Nav />
