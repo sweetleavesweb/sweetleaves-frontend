@@ -10,6 +10,29 @@ interface Props {
   scriptParams?: Record<string, string>;
 }
 
+// Dutchie sizes its iframe to its content, but its Dutchie Pay signup page never
+// reports a height, so the iframe keeps the previous page's (often thousands of px).
+// Pop-ups that center in the iframe (Plaid, code verification) then open far below
+// the visible screen, and on mobile they trap swipes so they can't be scrolled to.
+// On that page the menu is pinned to the screen at screen height instead, which is
+// also the height Dutchie gives the page when it loads on its own. Checkout itself
+// is left alone: it doesn't scroll inside a screen-height iframe.
+const PAY_SIGNUP_PATH = /pay(\/|%2F)signup/i;
+const PINNED_CLASSES = ["fixed", "inset-0", "z-50", "bg-white"];
+const PINNED_IFRAME_HEIGHT = "100dvh";
+
+// true/false for a Dutchie route change, null for any other message.
+function isPaySignupRoute(data: unknown): boolean | null {
+  if (typeof data !== "string") return null;
+  try {
+    const { event, payload } = JSON.parse(data);
+    if (event !== "route:changed") return null;
+    return PAY_SIGNUP_PATH.test(JSON.stringify(payload ?? ""));
+  } catch {
+    return null;
+  }
+}
+
 export default function DutchieEmbed({ dutchieParams, scriptSrc, scriptParams }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -54,6 +77,48 @@ export default function DutchieEmbed({ dutchieParams, scriptSrc, scriptParams }:
       window.history.replaceState(null, "", cleanUrl.toString());
     };
   }, [dutchieParams, scriptSrc, scriptParams]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let pinned = false;
+    let dutchieHeight = "";
+    const iframe = () => root.querySelector("iframe");
+
+    // Dutchie rewrites the iframe's height on every content change, so re-pin it.
+    const holdIframeHeight = () => {
+      const frame = iframe();
+      if (!pinned || !frame || frame.style.height === PINNED_IFRAME_HEIGHT) return;
+      dutchieHeight = frame.style.height;
+      frame.style.setProperty("height", PINNED_IFRAME_HEIGHT, "important");
+    };
+
+    const setPinned = (next: boolean) => {
+      if (next === pinned) return;
+      pinned = next;
+      PINNED_CLASSES.forEach((c) => root.classList.toggle(c, next));
+      if (next) holdIframeHeight();
+      else if (dutchieHeight) iframe()?.style.setProperty("height", dutchieHeight, "important");
+      // Dutchie re-sends the visible screen area to the iframe on resize.
+      window.dispatchEvent(new Event("resize"));
+    };
+
+    const onMessage = (e: MessageEvent) => {
+      if (e.source !== iframe()?.contentWindow) return;
+      const paySignup = isPaySignupRoute(e.data);
+      if (paySignup !== null) setPinned(paySignup);
+    };
+
+    const observer = new MutationObserver(holdIframeHeight);
+    observer.observe(root, { subtree: true, attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("message", onMessage);
+    setPinned(PAY_SIGNUP_PATH.test(window.location.search));
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("message", onMessage);
+    };
+  }, []);
 
   return <div ref={rootRef} />;
 }
