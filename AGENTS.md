@@ -37,7 +37,7 @@ Sweetleaves is a cannabis dispensary's website and online store (Minneapolis, wi
 - **WordPress (headless, WPGraphQL)** at `cms.sweetleaves.co` owns content: blog, events, brands, FAQs, certificates of analysis, deals, marquee. Fetch it through `lib/wp.ts`; per-domain helpers live beside it (`lib/blog.ts`, `lib/faq.ts`, `lib/coa.ts`, ...).
 - **Dutchie** owns menu, cart, checkout, inventory. We embed it (`app/components/DutchieEmbed.tsx`, `lib/dutchie.ts`). Do not build custom commerce.
 - **AlpineIQ** owns loyalty (Garden Club) and marketing analytics. Keep it isolated in `lib/analytics/alpineiq.ts`, `lib/alpineiq/wallet.ts` and `app/api/loyalty/`.
-- Also wired in: Meta Pixel (`MetaPixel.tsx`) and Microsoft Clarity (`Clarity.tsx`).
+- Also wired in: Meta Pixel (`MetaPixel.tsx`) and Microsoft Clarity (`Clarity.tsx`), production only. Meta restricts the pixel for cannabis: events carry only the bare domain, so page-level and URL-based tracking don't work, and code can't fix it (#36).
 - Analytics scripts load deferred and never block rendering.
 
 ## Compliance and Performance
