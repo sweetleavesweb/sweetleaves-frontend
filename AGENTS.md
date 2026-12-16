@@ -17,6 +17,8 @@ Sweetleaves is a cannabis dispensary's website and online store (Minneapolis, wi
 - **Ask when anything is unclear.** If the request, the code or these docs leave something open, ask before acting. Do not fill gaps with guesses.
 - **Non-trivial decisions need human input.** Anything that changes behavior, content, scope or architecture, or that a reviewer could reasonably disagree with: propose it with your reasoning and wait for an answer. Mechanical work (matching code, fixing typos, following a rule stated here) needs no sign-off.
 - **Record who decided.** When a decision lands in `docs/projects/`, note who made it and when. Mark anything you inferred or proposed as yours, not as decided.
+- **Explain proposals in plain terms.** Say what it does and what the user or business gets, not just its technical name ("structured data that tells Google each store's address and hours", not "`LocalBusiness` schema").
+- **Check claims before they become rationale.** Rendering claims (static vs. per-request): check the route table `yarn build` prints. Performance claims: Lighthouse. Behavior claims: the dev server or the vendor's docs. If you can't check, say it's unverified.
 
 ## Core Principles
 
@@ -56,6 +58,16 @@ npx tsc --noEmit
 ```
 
 There is no test suite. Adding one is a tradeoff to raise first (see Tradeoff Protocol).
+
+## Verifying Work
+
+- Every session has a goal: the request that started it, or the Goal of the project it works on. Before reporting done, show the goal is met in the running app (dev server or Vercel preview), not only that the code builds.
+- Hand the evidence back to whoever started the session, in a draft PR:
+  - A GIF of the feature working, recorded with Claude in Chrome and uploaded to the PR through Claude in Chrome on the PR page.
+  - One line per goal: what was checked and how.
+  - What could not be checked, said plainly.
+- If the GIF can't be uploaded to the PR (GitHub isn't signed in in Chrome), send it to the session's conversation instead and say so in the PR. If Claude in Chrome isn't connected at all, send screenshots from the built-in browser to the conversation. Never commit recordings to the repo.
+- Work with nothing to see (docs, config) needs no recording; say so in the PR.
 
 ## Environment Variables
 
@@ -136,8 +148,15 @@ Format: "I could add X, which would give us Y, but it means Z. Worth it?"
   **Sources:** <issues, PRs, specs>
   ```
 
-  Sections: Goal (with what success means), Shipped, Decided (with who and when), Proposed, Open questions, Left to do (mark items blocked on someone outside the repo).
+  Sections:
+  - **Goal**, with what success means.
+  - **Shipped.**
+  - **Decided**, with who and when. State the current reason only; a retracted argument belongs in git history, not the doc.
+  - **Proposed.**
+  - **Open questions:** only things a named person must answer or decide. Say who. Delete a question when it's answered and record the answer under Decided or Shipped; don't leave a restated status behind. A check you can run yourself is a task: put it in Left to do.
+  - **Left to do.** Mark items blocked on someone outside the repo.
 - Start a project file when work spans more than one session or PR. Skip it for one-off fixes.
 - When a project finishes, move its row to Completed and keep the file as the record of why things are the way they are.
 - Record decisions and non-obvious constraints. Do not restate what the code or git history already shows.
+- Keep a project file to its goal. Research that changes nothing gets no section: delete the question it answered. A finding that belongs to another project goes in that project's file or is left out.
 - Specs and plans in `docs/superpowers/` are temporary. Commit them while the work is underway; when it ships, move anything worth keeping into the project's file here and delete them in the same PR.
