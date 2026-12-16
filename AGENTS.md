@@ -80,7 +80,7 @@ next.config.ts                # Legacy-URL redirects from the old WordPress site
 public/                       # Images and logos
 docs/
   projects/                   # Living project log (see Project Docs)
-  superpowers/specs|plans/    # Design specs and implementation plans
+  superpowers/specs|plans/    # Temporary specs and plans (see Project Docs)
 ```
 
 **Rules:**
@@ -140,3 +140,4 @@ Format: "I could add X, which would give us Y, but it means Z. Worth it?"
 - Start a project file when work spans more than one session or PR. Skip it for one-off fixes.
 - When a project finishes, move its row to Completed and keep the file as the record of why things are the way they are.
 - Record decisions and non-obvious constraints. Do not restate what the code or git history already shows.
+- Specs and plans in `docs/superpowers/` are temporary. Commit them while the work is underway; when it ships, move anything worth keeping into the project's file here and delete them in the same PR.
