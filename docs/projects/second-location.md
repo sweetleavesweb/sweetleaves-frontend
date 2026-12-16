@@ -47,7 +47,6 @@ Facts that shape the code (from #31, not choices): rec and med are separate Dutc
 ## Open questions
 
 - How does Dutchie's multi-store embed behave with no store preselected (its own store chooser, or a default store)? Check before building.
-- SEO: URL structure (`/location/[slug]/`) and canonicals (shop pages drop the `dtche` param; location pages point to themselves) are already in place. Structured data shipped (see Shipped).
 - **License number, for Noah's meeting with Adam on Saturday, 2026-12-19.** See the license research below.
   - Is Minnetonka under a separate license? `MICRO-L24-000257` is a microbusiness license, which allows one retail location.
   - What is Minnetonka's license number?
@@ -80,16 +79,6 @@ Full table and screenshots in issue #24.
 - **Green Goods:** one shared menu URL; the nav picker holds the store invisibly. Not worth the effort, since users would not care.
 - **Legacy Cannabis MN:** nav picker plus a dropdown straight to each store's menu, store in the URL. Dead simple, closest to our designs.
 - **Target, Walmart:** nav store picker persisted by cookie (probably); price and availability depend on store.
-
-## Background: consent research for the saved store
-
-Claude, 2026-12-16, at Noah's request. Finding: remembering the chosen store needs **no consent prompt**. Not legal advice.
-- No US federal law and no Minnesota law requires a cookie banner. Minnesota's privacy law, the Minnesota Consumer Data Privacy Act ([Minn. Stat. 325M.10–.21](https://www.revisor.mn.gov/statutes/2025/2025-10-19%2013:03:40+00:00/cite/325M.11/pdf), in effect since 2025-07-31), works on opt-out for sale, targeted advertising and profiling. It requires opt-in consent only for sensitive data ([White & Case summary](https://www.whitecase.com/insight-alert/minnesota-enacts-comprehensive-consumer-data-privacy-law)).
-- A store the visitor picks is not sensitive data. The Act's "specific geolocation data" means coordinates read from the device by technology such as GPS, not a choice the visitor makes ([§ 325M.11](https://www.revisor.mn.gov/statutes/2025/2025-10-19%2013:03:40+00:00/cite/325M.11/pdf)).
-- Compliance guides put preference cookies that deliver a requested service in the functional category, which US state laws leave outside consent ([National Law Review](https://natlawreview.com/article/us-website-compliance-cookies-and-tracking-technologies-two-complementary-workflows), [Wilson Elser](https://www.wilsonelser.com/publications/u-s-website-compliance-for-cookies-and-tracking-technologies-two-complementary-workflows)).
-- The Act may not apply to us at all. It covers businesses handling data of 100,000+ Minnesota consumers a year (or 25,000+ with a quarter of revenue from selling data), and it exempts small businesses as the SBA defines them ([Baker Donelson guide](https://www.bakerdonelson.com/consumer-data-privacy-law-guide-minnesota)).
-- What keeps it that way: store only the store slug, in the visitor's own browser (`localStorage`), never sent to our server or tied to an identity. Dutchie already receives the store as `dtche[location]` from the shop buttons, so nothing new is shared.
-- Out of scope here: Meta Pixel and Clarity are tracking tools and fall under the Act's opt-out rules. That question belongs to the privacy policy project.
 
 ## Background: license research
 
