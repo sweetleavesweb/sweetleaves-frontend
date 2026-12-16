@@ -16,6 +16,7 @@ import ShopButtons from "@/app/components/ShopButtons";
 import AboutLocation from "../components/AboutLocation";
 import ComingSoonBanner from "../components/ComingSoonBanner";
 import FindUs from "../components/FindUs";
+import LocationStructuredData from "../components/LocationStructuredData";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -49,6 +50,7 @@ export default async function LocationPage({ params }: Props) {
 
   return (
     <div className="relative min-h-screen">
+      {isOpen && <LocationStructuredData location={location} />}
       <div className="relative z-10 max-w-[1365px] mx-auto px-4 md:px-6 py-5 md:py-8 flex flex-col gap-5 lg:gap-[30px]">
         <section className="flex flex-col gap-6 items-center justify-center px-10 py-8 md:py-10">
           <div className="flex flex-col gap-1 items-center">
