@@ -4,7 +4,7 @@
 
 Shared context for every AI session in this repo (Claude Code, Codex, Cursor, Copilot). `CLAUDE.md` imports this file; edit here, not there.
 
-Sweetleaves is a cannabis dispensary marketing site (Minneapolis, with Minnetonka coming soon). Priorities: simplicity, performance, stability, SEO.
+Sweetleaves is a cannabis dispensary's website and online store (Minneapolis, with Minnetonka coming soon). Customers browse and order through Dutchie menus embedded in our pages. Marketing content exists to bring people into the shop: the business owner wants a short, direct path from any page to the menu, so do not add steps between a visitor and the shop without asking. Priorities: a direct funnel to the shop, simplicity, performance, stability, SEO.
 
 ## Start Here
 

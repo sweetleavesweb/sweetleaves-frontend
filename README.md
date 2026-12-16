@@ -1,6 +1,6 @@
 # Sweetleaves frontend
 
-Marketing site for Sweetleaves, a Minnesota cannabis dispensary. Next.js (App Router) with a headless WordPress CMS (WPGraphQL), embedded Dutchie menus and AlpineIQ loyalty.
+Website and online store for Sweetleaves, a Minnesota cannabis dispensary. Next.js (App Router) with a headless WordPress CMS (WPGraphQL), embedded Dutchie menus and AlpineIQ loyalty.
 
 ## Getting started
 
