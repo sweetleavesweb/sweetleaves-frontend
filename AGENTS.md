@@ -1,5 +1,7 @@
 # Sweetleaves — Agent Guidelines
 
+**Owner:** Noah Calvo · **Last updated:** 2026-12-16
+
 Shared context for every AI session in this repo (Claude Code, Codex, Cursor, Copilot). `CLAUDE.md` imports this file; edit here, not there.
 
 Sweetleaves is a cannabis dispensary marketing site (Minneapolis, with Minnetonka coming soon). Priorities: simplicity, performance, stability, SEO.
@@ -10,7 +12,11 @@ Sweetleaves is a cannabis dispensary marketing site (Minneapolis, with Minnetonk
 2. Read `docs/projects/README.md` for in-progress and completed work, then the file for any project you are touching.
 3. When you finish or change a project's state, update its file in `docs/projects/` in the same PR.
 
-Deeper architecture (rendering strategy, caching, SEO, compliance) lives in `.github/instructions/sweetleaves-instructions.instructions.md`. Treat it as the original design intent; where it disagrees with the code, the code wins.
+## Working With the Human
+
+- **Ask when anything is unclear.** If the request, the code or these docs leave something open, ask before acting. Do not fill gaps with guesses.
+- **Non-trivial decisions need human input.** Anything that changes behavior, content, scope or architecture, or that a reviewer could reasonably disagree with: propose it with your reasoning and wait for an answer. Mechanical work (matching code, fixing typos, following a rule stated here) needs no sign-off.
+- **Record who decided.** When a decision lands in `docs/projects/`, note who made it and when. Mark anything you inferred or proposed as yours, not as decided.
 
 ## Core Principles
 
@@ -32,7 +38,13 @@ Deeper architecture (rendering strategy, caching, SEO, compliance) lives in `.gi
 - **Dutchie** owns menu, cart, checkout, inventory. We embed it (`app/components/DutchieEmbed.tsx`, `lib/dutchie.ts`). Do not build custom commerce.
 - **AlpineIQ** owns loyalty (Garden Club) and marketing analytics. Keep it isolated in `lib/analytics/alpineiq.ts`, `lib/alpineiq/wallet.ts` and `app/api/loyalty/`.
 - Also wired in: Meta Pixel (`MetaPixel.tsx`) and Microsoft Clarity (`Clarity.tsx`).
-- **21+ age gate** (`AgeGate.tsx`) must stay in front of all content.
+- Analytics scripts load deferred and never block rendering.
+
+## Compliance and Performance
+
+- **21+ age gate** (`AgeGate.tsx`) stays in front of all content. No cannabis content may be visible before consent.
+- Store no PII beyond what Dutchie and AlpineIQ already handle.
+- Targets for key pages on mobile: LCP under 2.5s, minimal CLS. Nothing measures these automatically; check Lighthouse when changing heavy pages.
 
 ## Commands
 
@@ -47,33 +59,18 @@ There is no test suite. Adding one is a tradeoff to raise first (see Tradeoff Pr
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local`. The variables the code reads:
-
-| Variable | Purpose |
-|---|---|
-| `WP_GRAPHQL_ENDPOINT` | WPGraphQL endpoint |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin; `middleware.ts` redirects other hosts to it |
-| `NEXT_PUBLIC_AGE_GATE_TTL_HOURS` | Age gate lifetime |
-| `WP_REVALIDATE_SECONDS`, `WP_BLOG_…`, `WP_FAQ_…`, `WP_COA_REVALIDATE_SECONDS` | ISR windows; `0` disables caching |
-| `NEXT_PUBLIC_ALPINEIQ_SCRIPT_SRC` | AlpineIQ tracking script |
-| `ALPINEIQ_API_KEY` | Server-only, loyalty API routes |
-| `NEXT_PUBLIC_GARDEN_CLUB_POPUP_TTL_MS` | Garden Club popup cadence |
-
-`README.md` and `.env.example` are partly out of sync with this table. Never commit `.env*`.
+`.env.example` lists every variable the code reads, with comments. Copy it to `.env.local`. Never commit `.env*`.
 
 ## File Structure
 
 ```
 app/
-  <route>/page.tsx            # Routes: about-us, blog, brands, certificate-of-analysis,
-                              # contact, events, faqs, location/[slug], loyalty (+ rewards),
-                              # medical-card, products, shop-medical-cannabis,
-                              # shop-recreational-cannabis
+  <route>/page.tsx            # One folder per route; list app/ for the current set
   <route>/components/         # Components used only by that route
   api/loyalty/                # AlpineIQ route handlers
   components/                 # Shared across routes (Footer, Nav, AgeGate, DutchieEmbed, ...)
     home/                     # Home-page-only sections (+ index.ts barrel)
-    nav/                      # DesktopNav, MobileNav, Marquee, ProfileIcon, links.ts
+    nav/                      # Navbar pieces
   layout.tsx
   globals.css                 # Tailwind import + @theme design tokens
 lib/                          # Data access and config: wp.ts, locations.ts, dutchie.ts, ...
@@ -132,7 +129,14 @@ Format: "I could add X, which would give us Y, but it means Z. Worth it?"
 `docs/projects/` is the shared memory across sessions. It is committed, so every session and worktree sees it.
 
 - `docs/projects/README.md` indexes projects as **In progress** or **Completed**.
-- One file per project: `docs/projects/<name>.md`, with status, goal, decisions, what shipped (PR links), and what is left.
+- One file per project: `docs/projects/<name>.md`. Start it with a header block, then the sections below:
+
+  ```
+  **Owner:** <who owns the work> · **Status:** <in progress | blocked | done> · **Last updated:** YYYY-MM-DD
+  **Sources:** <issues, PRs, specs>
+  ```
+
+  Sections: Goal (with what success means), Shipped, Decided (with who and when), Proposed, Open questions, Left to do (mark items blocked on someone outside the repo).
 - Start a project file when work spans more than one session or PR. Skip it for one-off fixes.
 - When a project finishes, move its row to Completed and keep the file as the record of why things are the way they are.
 - Record decisions and non-obvious constraints. Do not restate what the code or git history already shows.
