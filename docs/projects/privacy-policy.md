@@ -25,6 +25,7 @@ Publish a privacy policy page and link it from the footer, so the site meets the
 
 - Who writes and approves the policy text? It is a legal and content task, not code. Not yet assigned.
 - Does the text live in WordPress (like other content) or in the repo?
+- For Adam: does anyone use Meta Pixel data? Meta restricts the pixel for cannabis (only domain-level page views, #36). If nobody uses it, remove it (`MetaPixel.tsx`, two lines in `layout.tsx`) and drop it from the policy.
 - "Terms of Use" in the same footer line is also plain text with no page. In scope here or separate?
 
 ## Left to do
