@@ -31,7 +31,7 @@ Support a second Sweetleaves store at 12970 Wayzata Blvd, Minnetonka, MN 55305 (
 | Launch-ready definition above | Noah, 2026-12-16 | Spike must-haves |
 | Product and brand pages must respect the chosen store before launch | Noah, 2026-12-16 | Today they always embed the Minneapolis rec menu |
 | Noah owns site work and rollout; Adam supplies launch inputs and signs off UX | Noah, 2026-12-16 | |
-| The picker saves the chosen store in the browser, and `DutchieEmbed` reads it client-side and passes it to Dutchie. With no saved store, product and brand pages load Dutchie's multi-store embed with no store preselected | Noah, 2026-12-16 (Claude's proposal) | `DutchieEmbed` already sets Dutchie's params in the browser, so the store fits there. (Claude first argued server-side reads would hurt LCP; wrong, since these pages already render per request.) |
+| The picker saves the chosen store in the browser, and `DutchieEmbed` reads it client-side and passes it to Dutchie. With no saved store, product and brand pages load Dutchie's multi-store embed with no store preselected | Noah, 2026-12-16 (Claude's proposal) | `DutchieEmbed` already sets Dutchie's params in the browser, so the store fits there. |
 | Don't ask for the store at the age gate | Noah, 2026-12-16 (Claude's proposal) | It adds a step for every visitor, most of whom only want Minneapolis |
 | Keep separate med and rec shop pages; a toggle stays phase 2 | Noah, 2026-12-16 (Claude's proposal) | Both pages already take a per-store slug via `storeMenuHref` |
 | Add store structured data to location pages | Noah, 2026-12-16 (Claude's proposal) | Helps Google show the right address, phone and hours for each store |
