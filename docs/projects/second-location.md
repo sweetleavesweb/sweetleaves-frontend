@@ -46,7 +46,6 @@ Facts that shape the code (from #31, not choices): rec and med are separate Dutc
 
 ## Open questions
 
-- How does Dutchie's multi-store embed behave with no store preselected (its own store chooser, or a default store)? Check before building.
 - **License number, for Noah's meeting with Adam on Saturday, 2026-12-19.** See the license research below.
   - Is Minnetonka under a separate license? `MICRO-L24-000257` is a microbusiness license, which allows one retail location.
   - What is Minnetonka's license number?
@@ -66,6 +65,7 @@ Noah (unblocked):
 - [ ] Take the picker design to Adam.
 - [ ] Build the nav store picker.
 - [ ] Make product and brand pages pass the chosen store to Dutchie (`CatalogPageTemplate` → `DutchieEmbed` passes no store today).
+  - [ ] First, check what Dutchie's multi-store embed shows with no store preselected. A store chooser means the decision above holds. A silent default to one store means visitors could order from the wrong store, so revisit it. Likely testable only once Minnetonka exists in Dutchie.
 - [ ] Check the contact page copy and any structured data for multi-location correctness.
 
 At launch:
