@@ -119,3 +119,34 @@ body {
   border-radius: 10px;
   margin: 1em 0;
 }
+
+.store-picker {
+  @apply relative mt-3;
+}
+
+.store-panel {
+  @apply grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none;
+}
+
+.store-options {
+  @apply mt-3 border-t border-dark-sage max-h-[55dvh] overflow-y-auto;
+}
+
+@media (min-width: 1240px) {
+  .store-picker {
+    @apply mt-0 flex items-center self-stretch;
+  }
+
+  .store-panel {
+    @apply absolute left-1/2 -translate-x-1/2 w-[350px] z-50;
+    top: calc(100% + 1rem);
+  }
+
+  .store-panel:not([inert]) {
+    @apply shadow-xl rounded-2xl;
+  }
+
+  .store-options {
+    @apply mt-0 bg-dark-green rounded-2xl border border-dark-sage p-2;
+  }
+}

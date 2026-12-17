@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { locations, type Location } from "@/lib/locations";
 import { REC_SCRIPT_SRC } from "@/lib/dutchie";
 
 interface Props {
@@ -33,7 +34,44 @@ function isPaySignupRoute(data: unknown): boolean | null {
   }
 }
 
-export default function DutchieEmbed({ dutchieParams, scriptSrc, scriptParams }: Props) {
+export default function DutchieEmbed(props: Props) {
+  const [previewStore, setPreviewStore] = useState<Location | null>();
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview") return;
+    function update(event: Event) {
+      setPreviewStore((event as CustomEvent<Location>).detail);
+    }
+    window.addEventListener("store-selected", update);
+    const frame = requestAnimationFrame(() => {
+      try {
+        const slug = localStorage.getItem("sweetleaves-store");
+        setPreviewStore(locations.find((location) => location.slug === slug) ?? null);
+      } catch {
+        setPreviewStore(null);
+      }
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("store-selected", update);
+    };
+  }, []);
+
+  if (process.env.NEXT_PUBLIC_VERCEL_ENV === "preview") {
+    if (previewStore === undefined) return null;
+    if (previewStore?.status === "coming-soon") {
+      return (
+        <p className="p-6 font-poppins-semibold text-dark-green">
+          {previewStore.name} is coming soon. Choose an open store in the navigation to shop.
+        </p>
+      );
+    }
+  }
+
+  return <DutchieMenu {...props} />;
+}
+
+function DutchieMenu({ dutchieParams, scriptSrc, scriptParams }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {

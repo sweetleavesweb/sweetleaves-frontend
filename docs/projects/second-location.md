@@ -41,7 +41,9 @@ Facts that shape the code (from #31, not choices): rec and med are separate Dutc
 
 ## Proposed (not decided)
 
-- **Nav store picker, from the spike (Noah, 2026-09-20).** A "current store" display in the nav, like Legacy Cannabis MN's. Clicking it opens a dropdown where each store offers "Shop this store" (saves the choice, opens its menu) and "More info" (opens the location page). Needs Adam's UX sign-off.
+- **Nav store picker draft for Adam's review** (Noah and Codex, 2026-12-16). Replace Locations with a selector next to the desktop shop buttons. On mobile it sits below those buttons and expands inside the header. Rewards moves under Resources. Selecting a store saves it for Shop Med and Shop Rec. More info opens the location page without changing the selection. A first visit shows Choose store.
+- **Preview testing** (Noah, 2026-12-16). Vercel previews allow selecting a coming-soon location with shopping disabled, so Adam can try switching before Dutchie is ready. Production only allows selecting open stores.
+
 - **Proposed by Claude, unconfirmed:** store the license number per store in `lib/locations.ts` and show it on each location page, plus every store's number in the footer. Depends on the license answers below.
 
 ## Open questions
@@ -62,8 +64,7 @@ Blocked on Adam:
 - [ ] UX sign-off on the nav picker design, then on the finished build.
 
 Noah (unblocked):
-- [ ] Take the picker design to Adam.
-- [ ] Build the nav store picker.
+- [ ] Share the draft picker preview with Adam and incorporate feedback before merging.
 - [ ] Make product and brand pages pass the chosen store to Dutchie (`CatalogPageTemplate` → `DutchieEmbed` passes no store today).
   - [ ] First, check what Dutchie's multi-store embed shows with no store preselected. A store chooser means the decision above holds. A silent default to one store means visitors could order from the wrong store, so revisit it. Likely testable only once Minnetonka exists in Dutchie.
 - [ ] Check the contact page copy and any structured data for multi-location correctness.

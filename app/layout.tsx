@@ -9,6 +9,7 @@ import PageViewTracker from "./components/PageViewTracker";
 import GardenClubPopup from "./components/GardenClubPopup";
 import MetaPixel from "./components/MetaPixel";
 import Nav from "./components/Nav";
+import Marquee from "./components/nav/Marquee";
 import Footer from "./components/Footer";
 import "./globals.css";
 
@@ -70,6 +71,7 @@ export default async function RootLayout({
             )}
             <GardenClubPopup />
 
+            <Marquee />
             <Nav />
 
             <main className="flex-1 w-full">{children}</main>
