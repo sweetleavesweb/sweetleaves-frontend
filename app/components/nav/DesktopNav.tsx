@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS } from "./links";
+import type { NavProps } from "../Nav";
+import NavShopLinks from "./NavShopLinks";
+import StorePicker from "./StorePicker";
 import ProfileIcon from "./ProfileIcon";
 
-export default function DesktopNav() {
+export default function DesktopNav({ store, onSelect }: NavProps) {
   return (
     <div className="hidden [@media(min-width:1240px)]:block sticky top-0 z-40 px-6 pt-2 pb-4 relative">
       <div
@@ -13,27 +16,27 @@ export default function DesktopNav() {
           WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
         }}
       />
-      <nav className="relative bg-dark-green rounded-[70px] max-w-[1365px] mx-auto flex items-center justify-between px-9 h-[89px]">
+      <nav className="relative bg-dark-green rounded-[70px] max-w-[1365px] mx-auto flex items-center justify-between px-7 h-[89px]">
         <Link href="/">
           <Image
             src="/logos-and-icons/logo-hotizontal/Sweetleaves_Logo_White_Horizontal_B.svg"
             alt="Sweetleaves"
-            width={267}
-            height={38}
+            width={242}
+            height={34}
             priority
           />
         </Link>
 
-        <div className="flex self-stretch items-stretch gap-8">
+        <div className="flex self-stretch items-stretch gap-5">
           {NAV_LINKS.map((item) =>
             item.items ? (
               <div key={item.label} className="group relative flex items-center">
-                <span className="font-poppins-bold text-[15px] text-parchment uppercase cursor-default select-none group-hover:opacity-75 transition-opacity">
+                <button className="font-poppins-bold text-[15px] text-parchment uppercase cursor-default select-none group-hover:opacity-75 transition-opacity">
                   {item.label}
-                </span>
+                </button>
                 {/* invisible bridge keeps hover active between trigger and panel */}
-                <div className="invisible group-hover:visible absolute top-full left-1/2 -translate-x-1/2 w-full h-4" />
-                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute top-[calc(100%+1rem)] left-1/2 -translate-x-1/2 z-50">
+                <div className="invisible group-hover:visible group-focus-within:visible absolute top-full left-1/2 -translate-x-1/2 w-full h-4" />
+                <div className="invisible opacity-0 group-hover:visible group-focus-within:visible group-hover:opacity-100 group-focus-within:opacity-100 transition-all duration-150 absolute top-[calc(100%+1rem)] left-1/2 -translate-x-1/2 z-50">
                   <div className="bg-dark-green border border-dark-sage rounded-2xl py-2 px-1 min-w-[190px] flex flex-col shadow-xl">
                     {item.items.map(({ href, label }) => (
                       <Link
@@ -59,19 +62,9 @@ export default function DesktopNav() {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
-          <Link
-            href="/shop-medical-cannabis/"
-            className="bg-light-gold text-dark-green font-poppins-semibold uppercase text-base px-6 py-3.5 rounded-full hover:opacity-90 transition-opacity"
-          >
-            Shop Med
-          </Link>
-          <Link
-            href="/shop-recreational-cannabis/"
-            className="bg-light-gold text-dark-green font-poppins-semibold uppercase text-base px-6 py-3.5 rounded-full hover:opacity-90 transition-opacity"
-          >
-            Shop Rec
-          </Link>
+        <div className="flex items-center self-stretch gap-3">
+          <StorePicker store={store} onSelect={onSelect} />
+          <NavShopLinks store={store} />
           <Link
             href="/loyalty/rewards/"
             aria-label="My rewards"
