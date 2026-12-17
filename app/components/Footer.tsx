@@ -3,15 +3,7 @@ import Link from "next/link";
 import { GOOGLE_MAPS_URL } from "@/lib/constants";
 import { locationHref, locations } from "@/lib/locations";
 
-const HOURS = [
-  "Monday: 10am–10pm",
-  "Tuesday: 10am–10pm",
-  "Wednesday: 10am–10pm",
-  "Thursday: 10am–10pm",
-  "Friday: 10am–10pm",
-  "Saturday: 10am–10pm",
-  "Sunday: 11am–6pm",
-];
+const minneapolis = locations.find((l) => l.slug === "minneapolis")!;
 
 export default function Footer() {
   return (
@@ -131,7 +123,7 @@ export default function Footer() {
             Hours
           </p>
           <div className="flex flex-col items-center md:items-start">
-            {HOURS.map((h) => (
+            {minneapolis.hours.map((h) => (
               <span key={h} className="font-poppins-regular text-lg text-white">
                 {h}
               </span>
