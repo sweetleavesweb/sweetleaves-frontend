@@ -60,12 +60,12 @@ export const locations: Location[] = [
     address: "905 N Washington Ave, Minneapolis, MN 55401",
     phone: "(612) 688-9333",
     hours: [
-      "Monday: 10am–9pm",
-      "Tuesday: 10am–9pm",
-      "Wednesday: 10am–9pm",
+      "Monday: 10am–10pm",
+      "Tuesday: 10am–10pm",
+      "Wednesday: 10am–10pm",
       "Thursday: 10am–10pm",
       "Friday: 10am–10pm",
-      "Saturday: 9am–10pm",
+      "Saturday: 10am–10pm",
       "Sunday: 11am–6pm",
     ],
     parking: [
